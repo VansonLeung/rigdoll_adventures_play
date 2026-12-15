@@ -4391,7 +4391,20 @@ uniform vec4 uBloodFade;
     <path d="M608 415Q591 433 547 441M619 478L588 497M364 512Q389 513 415 501M554 531L584 515" fill="none" stroke-width="6"/>
   </g>
   <g class="hero-present"><g class="hero-aim">
-    <path fill="#242233" d="M221 518L331 524L397 709L270 750L220 621L154 604L147 514Z"/>
+    <!-- One animated pose, painted back to front. The palm wraps behind the prop. -->
+    <g class="glove-palm">
+      <path fill="url(#glove)" d="M251 568Q243 521 299 505Q348 494 380 533Q433 563 426 625Q424 682 371 705Q306 730 247 684Z"/>
+      <path fill="#151525" stroke="none" d="M287 664Q374 694 405 611L398 656L421 613Q420 693 337 708Z"/>
+      <path fill="#bca5ac" stroke="none" d="M326 509Q367 510 395 554L359 530ZM370 696L411 649Q401 680 370 696Z"/>
+    </g>
+    <path fill="#242233" d="M220 511L326 504L382 709L268 744L210 584Z"/>
+    <path fill="#10111e" d="M258 723L378 686L390 712L268 750Z" stroke-width="8"/>
+    <path fill="#65556a" stroke="none" d="M268 728L339 711L273 738Z"/>
+    <path fill="url(#glove)" d="M216 578Q178 579 181 551Q184 525 222 522Q280 514 325 554L293 602Z" stroke-width="8"/>
+    <path fill="#ff9c60" stroke="none" d="M189 558Q184 526 236 529Q197 535 189 558Z"/>
+    <!-- The near rim overlaps the upper finger, underneath the curled knuckles. -->
+    <path fill="#343044" stroke-width="8" d="M133 508L155 514L161 559Q163 573 178 575L234 579L239 597L172 591Q146 588 143 564Z"/>
+    <path fill="none" stroke="#a18183" stroke-width="3" d="M141 531L148 564Q151 581 168 584"/>
     <path fill="#151420" d="M72 400L96 372L335 430L356 489L340 505L345 529L299 543L223 533L111 522L67 503Z"/>
     <path fill="url(#steel)" d="M24 363L48 346L326 406L339 436L339 492L109 490L30 476Z" stroke-width="12"/>
     <path fill="#b2a2a6" d="M26 363L52 346L326 406L335 432L100 395Z" stroke-width="5"/>
@@ -4408,15 +4421,18 @@ uniform vec4 uBloodFade;
     <path d="M34 423Q37 382 73 392M50 483L85 489" fill="none" stroke="#ffa763" stroke-width="4"/>
     <ellipse cx="70" cy="499" rx="12" ry="12" stroke-width="5"/>
     <path class="hero-glint" d="M110 406L262 425L161 418Z" stroke="none" fill="#fff"/>
-    <path fill="url(#glove)" d="M248 556Q239 521 274 509Q318 493 364 527Q428 552 426 614Q436 681 379 706Q309 742 246 689Q196 669 199 611Z"/>
-    <path fill="#151525" stroke="none" d="M208 617Q293 727 399 618L388 660L425 613Q436 689 340 711Q234 708 208 617Z"/>
-    <path fill="url(#glove)" d="M237 601Q199 586 179 566Q165 545 178 528Q194 509 216 514Q265 510 299 529Q327 560 308 601Z" stroke-width="8"/>
-    <path fill="url(#glove)" d="M209 625Q173 595 199 563Q212 538 249 548Q284 559 321 550Q316 580 284 593Q303 618 275 642Q297 676 262 696L237 691Q200 676 209 625Z" stroke-width="8"/>
-    <path fill="none" d="M201 591Q239 613 283 591M213 638Q253 652 274 642M345 539Q413 563 390 611" stroke-width="6"/>
-    <path stroke="none" fill="#ff9c60" d="M182 558Q165 506 252 521Q189 522 182 558ZM196 580Q204 537 248 553Q215 556 196 580ZM198 597L219 606L206 619ZM221 660L252 683Q223 684 221 660Z"/>
-    <path fill="#bca5ac" stroke="none" d="M301 515Q353 509 394 559Q351 530 330 539ZM358 693L408 651Q394 683 358 693Z"/>
-    <path d="M333 556Q383 579 358 618Q345 650 316 637Q290 627 293 604Q293 571 333 556Z" fill="url(#glove)" stroke-width="8"/>
-    <path d="M301 590Q313 571 337 567L314 590Z" fill="#e7a27c" stroke="none"/>
+    <g class="glove-front" fill="url(#glove)" stroke-width="8">
+      <path fill="#141424" stroke="none" d="M301 604L369 579L409 614Q411 663 367 688L312 700Z"/>
+      <path d="M246 655L326 628Q356 647 343 675Q328 701 278 706Q239 709 236 674Z"/>
+      <path d="M222 616L313 591Q352 611 325 641Q304 663 253 670Q210 675 222 616Z"/>
+      <path d="M212 626Q192 595 216 576Q232 563 264 564L302 554Q336 583 308 607Q284 628 241 635Q222 638 212 626Z"/>
+      <path stroke="none" fill="#ff9c60" d="M211 607Q207 568 266 570Q222 580 211 607ZM224 639L243 641L227 648Z"/>
+      <path stroke="none" fill="#bc7b66" d="M242 674Q246 689 271 697Q246 698 242 674Z"/>
+      <path d="M384 630Q365 658 335 634L284 580Q264 557 283 536Q300 517 323 534L368 568Q399 582 402 610"/>
+      <path stroke="none" fill="#c0958b" d="M281 563Q281 525 317 537Q292 536 281 563Z"/>
+      <path stroke="none" fill="#907888" d="M323 544L375 578L392 603L368 583Z"/>
+      <path fill="none" stroke-width="5" d="M303 589Q313 567 335 565M348 653Q373 664 392 638"/>
+    </g>
   </g>
 </g></svg>
 `,jy=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 190" fill-rule="evenodd" aria-hidden="true">
