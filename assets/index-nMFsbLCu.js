@@ -4438,13 +4438,30 @@ uniform vec4 uBloodFade;
       <use href="#letter-a" x="206"/><use href="#letter-d" x="280"/>
       <path d="M347 0H404V19H371V32H400V51H371V65H404V85H347Z"/>
     </g>
+    <mask id="mark-ink" maskUnits="userSpaceOnUse" x="0" y="0" width="408" height="175">
+      <use href="#mark-top" fill="white"/>
+      <use href="#mark-bottom" y="90" fill="white"/>
+    </mask>
+    <linearGradient id="mark-light">
+      <stop stop-color="#ffae56" stop-opacity="0"/>
+      <stop offset=".36" stop-color="#ffae56" stop-opacity=".52"/>
+      <stop offset=".38" stop-color="white"/>
+      <stop offset=".58" stop-color="white" stop-opacity=".8"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <g transform="translate(44 9) skewX(-13)">
-    <g fill="#090c17" stroke="#090c17" stroke-width="12" stroke-linejoin="round" transform="translate(2 5)">
-      <use href="#mark-top"/><use href="#mark-bottom" y="90"/>
+    <g class="mark-rigdoll">
+      <use class="mark-shadow" href="#mark-top" x="2" y="5"/>
+      <use href="#mark-top" fill="#fff6dc"/>
     </g>
-    <use href="#mark-top" fill="#fff6dc"/>
-    <use href="#mark-bottom" y="90" fill="#d4ff49"/>
+    <g class="mark-arcade">
+      <use class="mark-shadow" href="#mark-bottom" x="2" y="95"/>
+      <use href="#mark-bottom" y="90" fill="#d4ff49"/>
+    </g>
+    <g mask="url(#mark-ink)">
+      <rect class="mark-sheen" x="-110" width="104" height="175" fill="url(#mark-light)" opacity="0"/>
+    </g>
   </g>
 </svg>
 `,My={floatingMove:!0,assist:!0,continuous:!0,size:132,opacity:70,moveOpacity:10,inset:42,lift:30},Ny=`rigdoll.arcade.touch.v1`,Py=[[`floatingMove`,`Floating movement stick`],[`assist`,`Enhanced gun aim`],[`continuous`,`Track targets between shots`]],Fy=[[`size`,`Movement diameter`,108,156,4,`px`],[`moveOpacity`,`Movement idle opacity`,0,100,5,`%`],[`opacity`,`Aim idle opacity`,35,100,5,`%`],[`inset`,`Side inset`,16,80,2,`px`],[`lift`,`Bottom inset`,16,70,2,`px`]],Iy=`
