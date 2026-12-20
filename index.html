@@ -30,10 +30,27 @@
     <meta name="apple-mobile-web-app-title" content="Rigdoll Assault">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="manifest" href="./manifest.webmanifest">
-    <script type="module" crossorigin src="./assets/index-Bjjs5k2i.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CUwZfEYq.css">
+    <script type="module" crossorigin src="./assets/index-BKhRYJeK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BkcG4_qi.css">
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div
+        role="status"
+        style="
+          position: fixed;
+          inset: 0;
+          display: grid;
+          place-content: center;
+          gap: 12px;
+          background: #12132a;
+          color: #fff9e9;
+          font: bold 16px system-ui;
+        "
+      >
+        Loading game…
+        <progress aria-label="Downloading game" style="accent-color: #d4ff49"></progress>
+      </div>
+    </div>
   </body>
 </html>
