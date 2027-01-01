@@ -1,0 +1,37 @@
+{
+  "revision": 1,
+  "posts": [
+    {
+      "id": "relay-30",
+      "date": "2027-01-01",
+      "kind": "News",
+      "title": "Relay awaits on Wave 30",
+      "body": "Defeat Minigun Mag and clear the final wave to unlock the Relay helmet, visor and suit. Each piece has its own moving scanner light.",
+      "action": "wardrobe"
+    },
+    {
+      "id": "chapter-outfits",
+      "date": "2027-01-01",
+      "kind": "Updates",
+      "title": "A new outfit every five waves",
+      "body": "Clear Waves 5, 10, 15, 20 and 25 to earn Pit Crew, Rain Shadow, Frost Edge, High Roller and Foundry. Mix their pieces with your other gear in the wardrobe.",
+      "action": "wardrobe"
+    },
+    {
+      "id": "squad-beta",
+      "date": "2027-01-01",
+      "kind": "News",
+      "title": "Team up in the co-op beta",
+      "body": "Choose your outfit, then create a room or join an open one. Both players need to be ready before the host can start.",
+      "action": "squad"
+    },
+    {
+      "id": "arcade-log",
+      "date": "2026-12-31",
+      "kind": "Updates",
+      "title": "What changed in Arcade?",
+      "body": "Check the release notes for combat changes, new equipment and fixes in your build.",
+      "action": "changes"
+    }
+  ]
+}
