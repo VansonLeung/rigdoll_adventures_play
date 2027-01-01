@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 820" fill="#10121e" stroke="#0b0a15" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" overflow="visible" aria-hidden="true" class="title-hero">
+  <defs>
+    <linearGradient id="visor" x1="0" y1=".2" x2=".9" y2=".55">
+      <stop stop-color="#ffcb81"/><stop offset=".07" stop-color="#fff1c9"/><stop offset=".33" stop-color="#fff9e9"/><stop offset=".78" stop-color="#f2e6df"/><stop offset="1" stop-color="#aaa0b6"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff5d3"/><stop offset=".42" stop-color="#e3c4ad"/><stop offset="1" stop-color="#73627c"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="0" y1=".4" x2=".98" y2=".65">
+      <stop stop-color="#fff650"/><stop offset=".4" stop-color="#dfff39"/><stop offset="1" stop-color="#9bce0c"/>
+    </linearGradient>
+    <linearGradient id="glove" x1=".15" y1="0" x2=".6" y2=".95">
+      <stop stop-color="#a07776"/><stop offset=".27" stop-color="#4c4053"/><stop offset=".78" stop-color="#222136"/><stop offset="1" stop-color="#0c0e1d"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1=".2" x2=".74" y2=".85">
+      <stop stop-color="#8c8091"/><stop offset=".34" stop-color="#464254"/><stop offset=".64" stop-color="#282639"/><stop offset="1" stop-color="#5b5368"/>
+    </linearGradient>
+    <radialGradient id="shot-light">
+      <stop stop-color="#fffce0"/><stop offset=".16" stop-color="#ffcd47" stop-opacity=".93"/>
+      <stop offset=".42" stop-color="#ff7225" stop-opacity=".56"/><stop offset="1" stop-color="#ff4321" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Scarf ends are separate pieces, joined under the knot. -->
+  <g class="scarf-back">
+    <path class="scarf-silk" fill="#76920b" d="M539 503Q675 441 780 514T1011 476Q980 552 930 566L982 590Q862 655 760 591T550 568Z"/>
+    <path class="scarf-sheen" fill="url(#silk)" stroke="none" d="M702 495C797 501 855 614 998 490Q968 554 917 565L961 588Q857 604 801 562Z"/>
+    <path class="scarf-shadow" fill="#48421c" stroke="none" d="M575 524Q687 418 784 532L724 509Q672 484 611 557Z"/>
+  </g>
+  <g class="scarf-front">
+    <path class="scarf-silk" fill="url(#silk)" d="M524 481C628 340 739 451 826 350Q905 258 1013 305L953 350L1014 366C945 397 897 381 839 457C751 570 659 418 572 544Z"/>
+    <path class="scarf-shadow" fill="#677913" stroke="none" d="M550 468Q607 403 696 415C848 439 797 359 912 330Q859 350 831 408C780 512 680 427 625 489L565 523Z"/>
+    <path class="scarf-sheen" fill="#fdff90" stroke="none" d="M576 440Q616 396 707 403C870 419 823 285 985 305Q898 309 850 372C789 449 689 380 576 440Z"/>
+    <path class="scarf-glint" fill="#fff6a7" stroke="none" d="M843 425Q921 344 982 371Q928 366 843 425Z"/>
+    <path class="scarf-crease" fill="none" d="M917 318Q886 320 851 361M726 483Q789 502 828 446" stroke-width="4"/>
+  </g>
+
+  <!-- The waist leads the turn. No connected limbs or shoulders. -->
+  <g class="hero-chest">
+    <path d="M355 471Q254 587 265 756L294 871L697 881Q735 651 555 464Z" fill="url(#jacket)"/>
+    <path d="M356 506Q303 630 334 888H437Q389 699 457 492Z" fill="#201d2c"/>
+    <g stroke="none">
+      <path d="M458 508L567 501Q706 685 692 834L526 838L628 791L555 807L653 745L568 782L553 775L644 719L604 645L543 673L606 601L535 639L425 669L442 600Z" fill="#544258"/>
+      <path d="M273 767Q251 672 313 557L350 546L312 649L331 685L290 660L287 784Z" fill="#ffa761"/>
+      <path d="M417 837L402 801L404 675L446 588L530 611L446 668L436 713L499 681L433 750L543 727L430 802Z" fill="#ffe6c2"/>
+      <path d="M698 825Q698 697 612 570Q684 703 680 825Z" fill="#a59bbf"/>
+      <path d="M343 743L388 729L372 754L340 770ZM351 657L415 610L378 686Z" fill="#413245"/>
+      <path d="M478 649L590 593L522 647L509 645L469 667Z" fill="#9b7577"/>
+    </g>
+    <path d="M546 714L631 663L642 687L552 741Z" fill="#252433" stroke-width="6"/>
+    <path d="M555 720L633 674M386 842Q355 648 422 529" fill="none" stroke="#dfb09c" stroke-width="3"/>
+    <path d="M388 829Q356 640 431 530" fill="none" stroke-dasharray="3 8" stroke="#aea0af" stroke-width="6"/>
+    <path d="M289 807Q435 875 694 765L704 844L295 871Z" fill="#201f30"/>
+    <path d="M295 817Q497 868 694 773" fill="none" stroke="#675568" stroke-width="5" stroke-dasharray="5 9"/>
+  </g>
+
+  <g class="hero-fist">
+    <path fill="url(#glove)" d="M722 675Q755 601 810 615Q879 621 889 686Q896 755 844 780Q791 806 747 768Q690 763 722 675Z"/>
+    <path fill="#10121e" stroke="none" d="M736 753Q834 749 868 690L872 724L888 691Q866 823 736 753Z"/>
+    <path fill="url(#glove)" d="M754 752Q716 761 709 724Q708 688 747 675Q784 666 800 695L801 708" stroke-width="8"/>
+    <path d="M724 701L750 650L780 627L805 625L758 646ZM723 729Q723 681 766 686Q727 692 723 729Z" stroke="none" fill="#ff9e63"/>
+    <path d="M795 744Q835 732 839 692M754 727L780 711" fill="none" stroke-width="5"/>
+  </g>
+
+  <!-- The head, face and blink have independent pivots. -->
+  <g class="hero-head">
+    <path fill="url(#visor)" d="M195 268C195 137 282 47 417 43C557 39 656 131 656 268C656 404 559 503 418 503C286 503 195 394 195 268Z" stroke-width="13"/>
+    <path stroke="none" fill="#b1a5b6" d="M206 312Q284 439 471 379Q668 315 596 135Q651 212 648 290Q639 463 444 495Q261 506 206 312Z"/>
+    <path stroke="none" fill="#635873" d="M259 383Q344 467 507 396Q621 339 643 225Q657 388 531 456L407 495Q301 461 259 383Z"/>
+    <path stroke="none" fill="#393044" d="M246 391Q366 462 476 408L618 364L558 453L401 496L286 436Z"/>
+    <path stroke="none" fill="#ff9a63" d="M219 352Q161 220 282 100Q192 217 232 335L249 379Z"/>
+    <path stroke="none" fill="#fffef5" d="M236 160Q311 27 476 56Q313 58 236 160Z"/>
+    <path stroke="none" fill="#dae1fd" d="M539 79Q712 207 610 380Q624 334 623 307L641 263Q635 158 539 79Z"/>
+    <path d="M286 132Q304 108 340 93M359 87L368 85" fill="none" stroke="#fff" stroke-width="8"/>
+    <g class="hero-face" fill="#100e1a" stroke="none">
+      <g class="hero-eyes">
+        <path d="M266 251L289 269L287 321Q284 337 272 330Q259 323 266 251Z"/>
+        <path d="M348 267L381 246L379 322Q374 342 356 334Q343 330 348 267Z"/>
+      </g>
+      <path d="M233 216Q263 247 301 263L304 286Q245 269 233 216ZM333 266Q398 242 441 200Q411 266 331 288Z"/>
+      <path fill="#f7c192" opacity=".64" d="M284 292L303 299L302 285L287 281ZM381 271L380 286L413 255Z"/>
+      <path d="M427 300L406 330M441 307L427 327M449 319L443 328" stroke="#63526a" stroke-width="3"/>
+    </g>
+  </g>
+  <g class="hero-collar">
+    <path fill="url(#silk)" d="M267 406C350 474 441 406 509 395Q557 390 595 362Q621 383 604 418Q641 441 621 480Q654 521 608 558C556 603 490 592 433 608C377 624 299 580 282 541Q244 545 226 494Q214 443 267 406Z" stroke-width="12"/>
+    <path fill="#748500" stroke="none" d="M238 494Q320 557 446 494L535 455Q452 510 427 529Q485 491 597 469L568 495L621 465L610 490Q556 525 522 526L565 501Q406 547 405 581Q446 537 503 540L457 572Q614 510 627 502Q631 552 520 568L402 608L312 563Z"/>
+    <path fill="#393818" stroke="none" d="M417 606Q462 576 542 559Q596 549 622 516Q608 558 538 579Z"/>
+    <path fill="#feff85" stroke="none" d="M266 416Q341 469 474 412Q532 395 590 377C535 431 479 411 436 449C361 495 292 482 266 416Z"/>
+    <path d="M608 415Q591 433 547 441M619 478L588 497M364 512Q389 513 415 501M554 531L584 515" fill="none" stroke-width="6"/>
+  </g>
+  <g class="hero-present"><g class="hero-aim">
+    <g class="hero-recoil">
+    <!-- One animated pose, painted back to front. The palm wraps behind the prop. -->
+    <g class="glove-palm">
+      <path fill="url(#glove)" d="M251 568Q243 521 299 505Q348 494 380 533Q433 563 426 625Q424 682 371 705Q306 730 247 684Z"/>
+      <path fill="#151525" stroke="none" d="M287 664Q374 694 405 611L398 656L421 613Q420 693 337 708Z"/>
+      <path fill="#bca5ac" stroke="none" d="M326 509Q367 510 395 554L359 530ZM370 696L411 649Q401 680 370 696Z"/>
+    </g>
+    <path fill="#242233" d="M220 511L326 504L382 709L268 744L210 584Z"/>
+    <path fill="#10111e" d="M258 723L378 686L390 712L268 750Z" stroke-width="8"/>
+    <path fill="#65556a" stroke="none" d="M268 728L339 711L273 738Z"/>
+    <path fill="url(#glove)" d="M216 578Q178 579 181 551Q184 525 222 522Q280 514 325 554L293 602Z" stroke-width="8"/>
+    <path fill="#ff9c60" stroke="none" d="M189 558Q184 526 236 529Q197 535 189 558Z"/>
+    <!-- The near rim overlaps the upper finger, underneath the curled knuckles. -->
+    <path fill="#343044" stroke-width="8" d="M133 508L155 514L161 559Q163 573 178 575L234 579L239 597L172 591Q146 588 143 564Z"/>
+    <path fill="none" stroke="#a18183" stroke-width="3" d="M141 531L148 564Q151 581 168 584"/>
+    <path fill="#151420" d="M72 400L96 372L335 430L356 489L340 505L345 529L299 543L223 533L111 522L67 503Z"/>
+    <path fill="url(#steel)" d="M24 363L48 346L326 406L339 436L339 492L109 490L30 476Z" stroke-width="12"/>
+    <path fill="#b2a2a6" d="M26 363L52 346L326 406L335 432L100 395Z" stroke-width="5"/>
+    <path fill="#ffe5ba" stroke="none" d="M32 364L50 353L309 407L110 382Z"/>
+    <path fill="#171725" d="M33 360L100 377L112 400L111 496L93 527L46 519L28 498L17 386Z" stroke-width="9"/>
+    <path fill="#ff955a" stroke="none" d="M23 390L34 366L97 381L43 375L30 390L32 495L26 485Z"/>
+    <path d="M59 361L64 339L82 342L90 369ZM283 396L293 384L317 387L320 404Z" stroke-width="7"/>
+    <path d="M114 414L328 442" stroke="#e4c2af" stroke-width="4"/>
+    <path d="M241 444L236 472M256 446L251 474M271 447L265 474M286 449L281 475M301 452L295 476M316 454L309 477" stroke-width="7"/>
+    <path d="M125 468L218 477L210 452L133 439Z" fill="#191726" stroke-width="4"/>
+    <path d="M129 484L320 490L236 514L131 504Z" fill="#0d0c19"/>
+    <ellipse cx="65" cy="428" rx="35" ry="41" stroke-width="5" fill="#625164"/>
+    <ellipse cx="62" cy="425" rx="25" ry="31" fill="#060511" stroke-width="6"/>
+    <path d="M34 423Q37 382 73 392M50 483L85 489" fill="none" stroke="#ffa763" stroke-width="4"/>
+    <ellipse cx="70" cy="499" rx="12" ry="12" stroke-width="5"/>
+    <path class="hero-glint" d="M110 406L262 425L161 418Z" stroke="none" fill="#fff"/>
+    <g class="glove-front" fill="url(#glove)" stroke-width="8">
+      <path fill="#141424" stroke="none" d="M301 604L369 579L409 614Q411 663 367 688L312 700Z"/>
+      <path d="M246 655L326 628Q356 647 343 675Q328 701 278 706Q239 709 236 674Z"/>
+      <path d="M222 616L313 591Q352 611 325 641Q304 663 253 670Q210 675 222 616Z"/>
+      <path d="M212 626Q192 595 216 576Q232 563 264 564L302 554Q336 583 308 607Q284 628 241 635Q222 638 212 626Z"/>
+      <path stroke="none" fill="#ff9c60" d="M211 607Q207 568 266 570Q222 580 211 607ZM224 639L243 641L227 648Z"/>
+      <path stroke="none" fill="#bc7b66" d="M242 674Q246 689 271 697Q246 698 242 674Z"/>
+      <path d="M384 630Q365 658 335 634L284 580Q264 557 283 536Q300 517 323 534L368 568Q399 582 402 610"/>
+      <path stroke="none" fill="#c0958b" d="M281 563Q281 525 317 537Q292 536 281 563Z"/>
+      <path stroke="none" fill="#907888" d="M323 544L375 578L392 603L368 583Z"/>
+      <path fill="none" stroke-width="5" d="M303 589Q313 567 335 565M348 653Q373 664 392 638"/>
+    </g>
+    </g>
+    <!-- The muzzle stays at the point of ignition as the pistol kicks back. -->
+    <g class="shot-origin" transform="translate(62 425)" stroke="none" opacity="0">
+      <circle class="shot-light" r="250" fill="url(#shot-light)"/>
+      <g class="shot-flame">
+        <path fill="#ff6925" d="M38 14L106 74L27 38L36 104L-3 46L-61 129L-40 52L-135 73L-75 33L-213 16L-121 -3L-294 -72L-88 -44L-161 -125L-56 -66L-71 -153L-10 -57L33 -110L26 -39L110 -51L42 -12L155 22Z"/>
+        <path fill="#ffe553" d="M27 8L75 49L17 23L21 64L-8 30L-46 87L-26 28L-91 45L-52 17L-157 12L-74 -5L-222 -55L-60 -27L-109 -86L-32 -44L-53 -112L-3 -31L22 -78L16 -19L63 -34L27 -4L97 14Z"/>
+        <path fill="#ffffec" d="M29 2L10 11L26 33L-7 19L-34 50L-25 14L-77 21L-39 4L-149 -36L-30 -17L-65 -53L-13 -27L-16 -59L3 -19L19 -38L14 -11L52 -15Z"/>
+      </g>
+      <path class="shot-tracer" fill="#fffccc" d="M0 0L-255 -69L-355 -88L-251 -51Z"/>
+      <path class="shot-ring" fill="none" stroke="#ffeaa8" stroke-width="3" d="M-86 -23A89 89 0 0 1 58 -68M87 16A89 89 0 0 1 38 80M-14 88A89 89 0 0 1 -82 34"/>
+      <!-- The brass body and outline together span the 50-unit bore. -->
+      <g class="shot-case">
+        <path fill="#ffb13b" stroke="#321c29" stroke-width="6" d="M-44 -22H39V22H-44Q-53 0 -44 -22Z"/>
+        <path fill="#fff5aa" d="M-42 -18H38V-9L-43 -6Z"/>
+        <path fill="#b5571e" d="M-43 7L39 11V19H-42Z"/>
+        <path fill="none" stroke="#65301b" stroke-width="5" d="M-33 -20Q-41 0 -33 20"/>
+        <ellipse cx="39" cy="0" rx="9" ry="22" fill="#ffdf72" stroke="#321c29" stroke-width="6"/>
+        <ellipse cx="39" cy="0" rx="5" ry="16" fill="#602819"/>
+      </g>
+    </g>
+  </g>
+</g></svg>

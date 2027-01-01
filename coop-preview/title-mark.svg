@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 190" fill-rule="evenodd" aria-hidden="true">
+  <defs>
+    <path id="letter-r" d="M0 0H50L61 11V46L49 57L62 85H36L25 59H23V85H0ZM23 19V41H38V19Z"/>
+    <path id="letter-d" d="M0 0H45L62 17V69L46 85H0ZM24 19V66H34L39 61V24L34 19Z"/>
+    <path id="letter-l" d="M0 0H24V64H51V85H0Z"/>
+    <path id="letter-a" d="M0 85L12 0H48L60 85H39L37 71H23L21 85ZM25 53H35L30 17Z"/>
+    <path id="letter-s" d="M0 11L11 0H43L54 11V28H34V18H20V31L54 43V74L43 85H11L0 74V57H20V67H34V54L0 42Z"/>
+    <g id="mark-top">
+      <use href="#letter-r"/>
+      <path d="M66 0H91V85H66ZM109 0H147L160 13V31H136V20H120V64H136V54H129V37H160V73L148 85H109L96 72V13Z"/>
+      <use href="#letter-d" x="165"/>
+      <path d="M245 0H283L296 13V72L283 85H245L232 72V13ZM256 20V64H272V20Z"/>
+      <use href="#letter-l" x="301"/><use href="#letter-l" x="356"/>
+    </g>
+    <g id="mark-bottom">
+      <use href="#letter-a"/>
+      <use href="#letter-s" x="64"/><use href="#letter-s" x="122"/>
+      <use href="#letter-a" x="180"/>
+      <path d="M244 0H265V65H280V0H301V73L289 85H256L244 73Z"/>
+      <path d="M305 0H326V65H359V85H305Z"/>
+      <path d="M347 0H407V20H388V85H366V20H347Z"/>
+    </g>
+    <mask id="mark-ink" maskUnits="userSpaceOnUse" x="0" y="0" width="408" height="177">
+      <use href="#mark-top" fill="white"/>
+      <use href="#mark-bottom" y="92" fill="white"/>
+    </mask>
+    <linearGradient id="mark-ivory" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".58" stop-color="#fff6dc"/>
+      <stop offset="1" stop-color="#ffc687"/>
+    </linearGradient>
+    <linearGradient id="mark-lime" x2="0" y2="1">
+      <stop stop-color="#f5ffa8"/><stop offset=".4" stop-color="#daff43"/>
+      <stop offset="1" stop-color="#aff218"/>
+    </linearGradient>
+    <radialGradient id="mark-halo">
+      <stop stop-color="#fffceb"/><stop offset=".12" stop-color="#ffdb80" stop-opacity=".9"/>
+      <stop offset=".48" stop-color="#ff8038" stop-opacity=".4"/><stop offset="1" stop-color="#ff5435" stop-opacity="0"/>
+    </radialGradient>
+    <g id="mark-star">
+      <circle r="47" fill="url(#mark-halo)"/>
+      <path fill="white" d="M-56 0L-5 -2L0 -23L4 -3L56 0L4 2L0 23L-4 3Z"/>
+    </g>
+    <linearGradient id="mark-light">
+      <stop stop-color="#ffae56" stop-opacity="0"/>
+      <stop offset=".36" stop-color="#ffae56" stop-opacity=".52"/>
+      <stop offset=".38" stop-color="white"/>
+      <stop offset=".58" stop-color="white" stop-opacity=".8"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g class="mark-burst" opacity="0">
+    <ellipse cx="230" cy="95" rx="359" ry="131" fill="url(#mark-halo)"/>
+    <path fill="#ffae5b" d="M50 90L-99 56L23 77ZM72 127L-54 146L28 127ZM363 115L527 157L395 130ZM385 70L576 24L437 67Z"/>
+    <path fill="#fff7ae" d="M-115 103L75 93L41 101ZM364 90L597 86L447 96ZM57 49L1 14L64 47ZM417 153L477 188L434 171Z"/>
+  </g>
+  <g transform="translate(44 9) skewX(-13)">
+    <g class="mark-outline" fill="none" stroke="#ffe09e" stroke-width="2.5" opacity="0">
+      <use href="#mark-top"/><use href="#mark-bottom" y="92"/>
+    </g>
+    <g class="mark-rigdoll">
+      <use class="mark-shadow" href="#mark-top" x="2" y="4"/>
+      <use href="#mark-top" x="1" y="4" fill="#ad584e"/>
+      <use href="#mark-top" fill="url(#mark-ivory)"/>
+    </g>
+    <g class="mark-assault">
+      <use class="mark-shadow" href="#mark-bottom" x="2" y="98"/>
+      <use href="#mark-bottom" x="1" y="98" fill="#59740a"/>
+      <use href="#mark-bottom" y="92" fill="url(#mark-lime)"/>
+    </g>
+    <g mask="url(#mark-ink)">
+      <path class="mark-facet" fill="#fff" opacity=".23" d="M0 0H407V14L0 59ZM0 92H407V101L0 139Z"/>
+      <rect class="mark-sheen" x="-110" width="104" height="177" fill="url(#mark-light)" opacity="0"/>
+    </g>
+  </g>
+  <g class="mark-flare" opacity="0">
+    <ellipse cx="230" cy="97" rx="274" ry="37" fill="url(#mark-halo)"/>
+    <path fill="#fffddd" d="M-37 97L230 94L506 97L230 100Z"/>
+    <use href="#mark-star" x="230" y="97"/>
+  </g>
+  <g transform="translate(50 102)"><use class="mark-spark mark-left" href="#mark-star" opacity="0"/></g>
+  <g transform="translate(400 10)"><use class="mark-spark mark-right" href="#mark-star" opacity="0"/></g>
+</svg>

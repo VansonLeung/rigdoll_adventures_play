@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rigdoll Assault · Co-op room preview</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --acid: #d8ff46;
+      --dim: #b7bbd1;
+      --edge: #ffffff26;
+      --sky: url('../environment/skyline-dusk.webp');
+      --ink: #13152a;
+      font:
+        600 clamp(13px, 1.35vw, 17px)/1.35 -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        sans-serif;
+      background: #101329;
+      color: #fff;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        linear-gradient(#0f1125a3, transparent 40%, #100f22ba 75%, #101024 97%),
+        var(--sky) center 54% / cover fixed;
+    }
+    button,
+    input {
+      color: inherit;
+      font: inherit;
+      border: 1px solid var(--edge);
+      border-radius: 8px;
+      min-height: 44px;
+      background: #21253e;
+      touch-action: manipulation;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 750;
+      padding: 0 1em;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5em;
+    }
+    button:disabled {
+      opacity: 0.54;
+      cursor: default;
+    }
+    button:enabled:hover {
+      filter: brightness(1.16);
+      border-color: #fff8;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: -3px;
+    }
+    svg {
+      height: 1.25em;
+      width: 1.25em;
+      flex-shrink: 0;
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    button.hot {
+      background: var(--acid);
+      color: #161b27;
+      font-weight: 900;
+      border: 0;
+      box-shadow: inset 0 -3px #93b024;
+      letter-spacing: 0.02em;
+    }
+    button.ghost {
+      background: #191b30aa;
+    }
+    button.square {
+      min-width: 44px;
+      padding: 0;
+    }
+    button.square svg {
+      width: 20px;
+      height: 20px;
+    }
+    main {
+      max-width: 1410px;
+      margin: auto;
+      padding: max(10px, env(safe-area-inset-top))
+        max(3vw, env(safe-area-inset-right), env(safe-area-inset-left))
+        max(12px, env(safe-area-inset-bottom));
+      height: 100dvh;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(9px, 2.5vh, 30px);
+      justify-content: center;
+    }
+    header,
+    .line,
+    footer,
+    .tabs,
+    .search,
+    .row,
+    .options {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      justify-content: space-between;
+    }
+    .logo {
+      width: clamp(96px, 13vw, 170px);
+      transform: rotate(-4deg);
+      filter: drop-shadow(0 4px #121325);
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2,
+    h3,
+    .title {
+      font-weight: 950;
+      font-style: italic;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+    h1 {
+      font-size: clamp(21px, 2.45vw, 36px);
+      text-transform: uppercase;
+      text-shadow: 1px 3px #131528;
+    }
+    header .line {
+      gap: 1.35em;
+    }
+    .preview {
+      font-size: 0.75em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #dedff1;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2.2vw;
+      min-height: 0;
+      height: min(70vh, 590px);
+      flex: 1;
+      max-height: 590px;
+    }
+    .team {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 2vh, 22px);
+      min-width: 0;
+      min-height: 0;
+    }
+    #details {
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    #details .line {
+      gap: 0.65em;
+    }
+    #details h2 {
+      text-transform: uppercase;
+      font-size: 1.42em;
+    }
+    #details small {
+      font-size: 0.88em;
+      color: var(--acid);
+      font-weight: 900;
+    }
+    #access {
+      color: white;
+      background: #12162be0;
+    }
+    #access:disabled {
+      opacity: 1;
+    }
+    #code {
+      border: 0;
+      padding: 0 0.45em;
+      background: #14152a78;
+      font-variant-numeric: tabular-nums;
+    }
+    #seats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(5px, 0.9vw, 16px);
+      flex: 1;
+      min-height: 0;
+    }
+    .card {
+      position: relative;
+      isolation: isolate;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #ffffff50;
+      border-radius: 12px 12px 12px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(160deg, #42466baa, #191c37ed);
+      box-shadow: 0 5px 12px #0b0b2426;
+    }
+    .card.occupied {
+      background: linear-gradient(156deg, var(--color), #2a2c58 75%);
+      justify-content: flex-end;
+      padding: 0;
+    }
+    .occupied:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(-50deg, #fff1 0px 1px, transparent 2px 10px),
+        linear-gradient(155deg, transparent 48%, #ffffff28 48.2% 55%, transparent 55.2%);
+      z-index: -2;
+    }
+    .card.you {
+      border: 2px solid var(--acid);
+    }
+    .art {
+      position: absolute;
+      z-index: -1;
+      top: 10%;
+      height: 75%;
+      width: 100%;
+      object-fit: cover;
+      object-position: 51% 35%;
+      filter: drop-shadow(-1px 5px 0 #0e102b88) hue-rotate(var(--hue));
+      transform: scaleX(var(--flip));
+    }
+    .badge,
+    .seat {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 0.77em;
+      letter-spacing: 0.02em;
+      background: #12162add;
+      display: flex;
+      align-items: center;
+      gap: 0.34em;
+      padding: 0.34em 0.65em;
+      font-weight: 850;
+    }
+    .badge {
+      background: #ffe194;
+      color: #392624;
+    }
+    .seat {
+      background: transparent;
+      color: #e2e2f5;
+    }
+    .plate {
+      width: 100%;
+      padding: 1.6em 0.2em 1em;
+      background: linear-gradient(transparent, #11162aee 32%, #13152a);
+    }
+    .plate strong {
+      display: block;
+      font-size: 1.12em;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    .plate .me {
+      display: block;
+      font-size: 0.66em;
+      font-weight: 850;
+      color: var(--acid);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .plate .flag {
+      display: block;
+      margin-top: 0.36em;
+      color: #d3d4e3;
+      font-size: 0.85em;
+    }
+    .plate .flag.ready {
+      color: var(--acid);
+      font-weight: 800;
+    }
+    .vacant {
+      border: 1.5px dashed #d4d6ed90;
+      padding: 0;
+      gap: 0.85em;
+      font-size: 0.94em;
+    }
+    .vacant.selected {
+      border: 2px solid var(--acid);
+      color: var(--acid);
+    }
+    .plus {
+      display: grid;
+      place-items: center;
+      width: 3.2em;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffffff16;
+      border: 1px solid #ffffff66;
+    }
+    .plus svg {
+      width: 1.7em;
+      height: 1.7em;
+    }
+    footer button {
+      min-width: 0;
+      flex: 1;
+      min-height: clamp(44px, 7.2vh, 60px);
+    }
+    #start {
+      flex: 1.28;
+    }
+    #ready[aria-pressed='true'] {
+      color: var(--acid);
+      border-color: #c7e65688;
+    }
+    #hint {
+      font-size: 0.9em;
+      color: #edf0ff;
+      text-align: center;
+      min-height: 1.5em;
+      text-shadow: 0 1px 2px #000;
+    }
+    aside,
+    dialog,
+    #outside {
+      background: #11152bf7;
+      border: 1px solid #ffffff32;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px #10112a59;
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+    }
+    .tabs {
+      gap: 0;
+      flex: none;
+      border-bottom: 1px solid var(--edge);
+      background: #1d2038;
+    }
+    .tabs button {
+      flex: 1;
+      font-size: 1.05em;
+      background: none;
+      color: var(--dim);
+      border-radius: 0;
+      border: none;
+      min-height: clamp(44px, 7vh, 58px);
+      border-bottom: 3px solid transparent;
+    }
+    .tabs [aria-pressed='true'] {
+      color: var(--acid);
+      border-color: currentColor;
+      background: linear-gradient(transparent, #d8ff4612);
+    }
+    .search {
+      margin: 0.75em 0.85em 0;
+      gap: 6px;
+    }
+    .search label {
+      display: flex;
+      position: relative;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+    .search label svg {
+      position: absolute;
+      left: 10px;
+      color: var(--dim);
+    }
+    input[type='search'] {
+      background: #090c1e;
+      width: 100%;
+      padding: 0 6px 0 36px;
+      font-size: 16px;
+      min-width: 0;
+    }
+    input::placeholder {
+      color: #b0b3ca;
+      font-size: 0.9em;
+    }
+    .options {
+      justify-content: space-between;
+      padding: 0 1em;
+      min-height: 42px;
+      flex-shrink: 0;
+      font-size: 0.86em;
+      color: var(--dim);
+    }
+    .options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      min-height: 40px;
+      cursor: pointer;
+    }
+    input[type='checkbox'] {
+      accent-color: var(--acid);
+      width: 17px;
+      min-height: 17px;
+      margin: 0;
+    }
+    #list {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1;
+      padding: 0 0.8em;
+      scrollbar-width: thin;
+    }
+    .row {
+      border-top: 1px solid #ffffff19;
+      gap: 0.7em;
+      min-height: clamp(60px, 10.6vh, 84px);
+      padding: 0.4em 0;
+    }
+    .row img {
+      width: clamp(34px, 3.8vw, 56px);
+      border-radius: 9px;
+      filter: hue-rotate(var(--hue));
+      box-shadow: 0 0 0 1px #ffffff36;
+    }
+    .row .text {
+      flex: 1;
+      min-width: 0;
+    }
+    .row strong,
+    .row small {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .row small {
+      font-size: 0.84em;
+      color: var(--dim);
+      margin-top: 3px;
+    }
+    .row button {
+      min-width: 5.1em;
+      padding: 0 0.72em;
+      color: var(--acid);
+      border: 1px solid #d8ff4655;
+      background: #d8ff460e;
+    }
+    .row button:disabled {
+      color: #c7c8de;
+      background: #22243d;
+      border: 0;
+      opacity: 0.8;
+    }
+    #primary {
+      margin: 0.8em;
+      flex: none;
+    }
+    #outside {
+      flex: 1;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      text-align: center;
+      padding: 1.2em;
+      gap: 1.3em;
+    }
+    #outside p,
+    .empty {
+      color: var(--dim);
+    }
+    .empty {
+      margin: 1.4em 0.5em;
+      text-align: center;
+    }
+    dialog {
+      width: min(400px, 93vw);
+      padding: 1.55em;
+      color: white;
+    }
+    dialog::backdrop {
+      background: #090b1bb5;
+      backdrop-filter: blur(5px);
+    }
+    dialog p {
+      margin: 1em 0 1.5em;
+      font-weight: 500;
+      color: #e3e5f5;
+    }
+    dialog button {
+      flex: 1;
+    }
+    #toast {
+      position: fixed;
+      z-index: 2;
+      top: 4vw;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.8em 1.4em;
+      border-radius: 10px;
+      background: #12142b;
+      box-shadow: 0 4px 15px #0006;
+      color: var(--acid);
+      pointer-events: none;
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      main {
+        gap: 6px;
+        padding-block: 6px max(6px, env(safe-area-inset-bottom));
+      }
+      .logo {
+        width: 90px;
+      }
+      .team {
+        gap: 6px;
+      }
+      .grid {
+        gap: 1.5vw;
+      }
+      #details h2 {
+        font-size: 1.2em;
+      }
+      .art {
+        height: 76%;
+        top: 6%;
+      }
+      .plate {
+        padding: 1.3em 2px 0.4em;
+      }
+      .badge,
+      .seat {
+        left: 4px;
+        top: 4px;
+      }
+      .options {
+        min-height: 33px;
+      }
+      .options label {
+        min-height: 33px;
+      }
+      .row {
+        min-height: 55px;
+      }
+      .search {
+        margin: 0.38em 0.6em 0;
+      }
+      #primary {
+        margin: 0.4em 0.6em;
+      }
+      #list {
+        padding: 0 0.6em;
+      }
+      .row button {
+        min-width: 4.3em;
+      }
+      #hint {
+        font-size: 0.85em;
+      }
+    }
+    @media (max-width: 760px) and (orientation: landscape) {
+      main {
+        padding-inline: max(10px, env(safe-area-inset-left), env(safe-area-inset-right));
+      }
+      #details {
+        gap: 4px;
+      }
+      #details button {
+        padding: 0 6px;
+      }
+      .row img {
+        display: none;
+      }
+      .plate strong {
+        font-size: 1em;
+      }
+      .row small {
+        font-size: 0.78em;
+      }
+      .search input::placeholder {
+        font-size: 13px;
+      }
+    }
+    @media (orientation: portrait), (max-width: 620px) {
+      main {
+        height: auto;
+        min-height: 100dvh;
+        gap: 6px;
+        padding-inline: 12px;
+        justify-content: flex-start;
+      }
+      .logo {
+        width: 84px;
+      }
+      h1 {
+        font-size: 18px;
+      }
+      header .line {
+        gap: 8px;
+      }
+      .preview {
+        font-size: 0.68em;
+      }
+      .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: none;
+        flex: auto;
+        height: auto;
+      }
+      .team {
+        gap: 7px;
+      }
+      .card {
+        height: clamp(158px, 24dvh, 238px);
+      }
+      .plate {
+        padding: 1.4em 2px 0.5em;
+      }
+      .badge,
+      .seat {
+        top: 4px;
+        left: 4px;
+      }
+      .plate strong {
+        font-size: 1em;
+      }
+      .art {
+        height: 67%;
+        top: 10%;
+      }
+      #details {
+        gap: 5px;
+      }
+      #details h2 {
+        font-size: 1.2em;
+      }
+      #details button,
+      footer button {
+        padding: 0 6px;
+      }
+      #details .line {
+        gap: 4px;
+      }
+      aside {
+        min-height: 345px;
+        flex: auto;
+      }
+      #list {
+        height: 180px;
+        flex: auto;
+      }
+      .row {
+        min-height: 58px;
+      }
+      .search {
+        margin: 0.45em 0.7em 0;
+      }
+      #primary {
+        margin: 0.55em 0.7em;
+      }
+      .options,
+      .options label {
+        min-height: 35px;
+      }
+    }
+    @media (max-width: 360px) {
+      .preview {
+        display: none;
+      }
+      #details .line {
+        gap: 2px;
+      }
+      #details h2 {
+        font-size: 1.05em;
+      }
+      #access {
+        gap: 4px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="line">
+        <img
+          class="logo"
+          src="./title-mark.svg"
+          alt="Rigdoll Assault"
+        />
+        <h1>Co-op room</h1>
+      </div>
+      <div class="line">
+        <span class="preview">Preview</span
+        ><button
+          class="square ghost"
+          id="reset"
+          title="Reset preview"
+          aria-label="Reset preview"
+        ></button>
+      </div>
+    </header>
+    <div class="grid">
+      <section class="team">
+        <div id="details" class="line">
+          <div class="line">
+            <h2>Squad</h2>
+            <small id="count"></small>
+          </div>
+          <div class="line">
+            <button id="code" title="Copy room code"></button><button id="access"></button>
+          </div>
+        </div>
+        <div id="seats"></div>
+        <div id="outside" hidden>
+          <h2>Find your squad</h2>
+          <p>Join an open room or start a new squad.</p>
+          <button class="hot" id="create">Create room</button>
+        </div>
+        <footer>
+          <button id="leave" class="ghost">Leave</button><button id="ready">Ready</button
+          ><button id="start" class="hot">Start run »</button>
+        </footer>
+        <p id="hint" role="status"></p>
+      </section>
+      <aside aria-label="Find teammates">
+        <nav class="tabs" aria-label="Browse">
+          <button id="rooms">Rooms</button><button id="players">Players</button>
+        </nav>
+        <div class="search">
+          <label
+            ><input
+              id="query"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="24" /></label
+          ><button class="square" id="refresh" aria-label="Refresh list" title="Refresh list"></button>
+        </div>
+        <div class="options">
+          <span id="total"></span
+          ><label><input type="checkbox" id="available" checked />Available only</label>
+        </div>
+        <div id="list"></div>
+        <button id="primary" class="hot"></button>
+      </aside>
+    </div>
+  </main>
+  <dialog aria-labelledby="question">
+    <h2 id="question"></h2>
+    <p id="explain"></p>
+    <div class="line"><button id="cancel">Cancel</button><button id="confirm" class="hot"></button></div>
+  </dialog>
+  <div id="toast" hidden role="status"></div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const paths = {
+      group:
+        'M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12 7a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0 M16 4a3.5 3.5 0 0 1 0 7 M17 13q5 1 5 7',
+      rooms: 'M3 4h7v6H3z M14 4h7v6h-7z M3 14h7v6H3z M14 14h7v6h-7z',
+      refresh: 'M20 10a8.5 8.5 0 1 0-1.5 7 M20 4v6h-6',
+      copy: 'M8 8h12v13H8z M4 16V3h12',
+      search: 'M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0 M15 15l6 6',
+      crown: 'M3 6l5 5 4-7 4 7 5-5-2 11H5z M6 20h12',
+      lock: 'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4 M12 15v2',
+      open: 'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M2 12h20 M12 2q-9 10 0 20q9-10 0-20',
+      plus: 'M12 4v16 M4 12h16',
+      tick: 'M4 12l6 6L20 6',
+      bolt: 'M14 2L4 14h7l-1 8 10-12h-7z',
+    };
+    function icon(id) {
+      return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + paths[id] + '"/></svg>';
+    }
+    $('rooms').innerHTML = icon('rooms') + 'Rooms';
+    $('players').innerHTML = icon('group') + 'Players';
+    $('reset').innerHTML = $('refresh').innerHTML = icon('refresh');
+    $('query').insertAdjacentHTML('beforebegin', icon('search'));
+    const dialog = document.querySelector('dialog');
+    const me = 'Ada';
+    const colors = ['#b1cd35', '#4eabcb', '#e68c50', '#c16dac'];
+    const people = [
+      'Ada',
+      'Kim',
+      'Mika',
+      'Kite',
+      'Ren',
+      'Juno',
+      'Max',
+      'Ivy',
+      'Rio',
+      'Lux',
+      'Jay',
+      'Lee',
+      'Ash',
+      'Sam',
+      'Kai',
+      'Bo',
+      'Tao',
+      'Ray',
+      'Jo',
+      'Nina',
+      'Finn',
+      'Lea',
+      'Ace',
+    ];
+    const number = (name) => people.indexOf(name);
+    const hue = (name) => [0, 125, -49, 215, 79][number(name) % 5] + 'deg';
+    const seats = (room) => room.seats.filter(Boolean);
+    const openSeat = (r) => r.seats.findIndex((p, i) => !p && !r.pending[i]);
+    const joinable = (r) => r !== current && r.public && !r.playing && openSeat(r) >= 0;
+    const host = () => current?.host === me;
+    let rooms, current, tab, selected, serial, noticeTimer;
+    const timers = new Set();
+    function later(fn, delay) {
+      const timer = setTimeout(() => {
+        timers.delete(timer);
+        fn();
+      }, delay);
+      timers.add(timer);
+    }
+    function room(code, players, ms, isPublic = true, playing = false) {
+      return {
+        code,
+        ms,
+        public: isPublic,
+        playing,
+        host: players[0],
+        order: [...players],
+        seats: Array.from({ length: 4 }, (_, i) => players[i] || null),
+        ready: new Set(players.filter((n) => n !== me)),
+        pending: {},
+      };
+    }
+    function reset() {
+      for (const timer of timers) clearTimeout(timer);
+      timers.clear();
+      $('toast').hidden = true;
+      serial = 7000;
+      rooms = [
+        room('6148', [me, 'Kim'], 14, false),
+        room('8532', ['Mika', 'Kite', 'Ren'], 18),
+        room('2274', ['Juno', 'Max'], 26),
+        room('3190', ['Ivy'], 39),
+        room('4873', ['Rio', 'Lux'], 72),
+        room('5791', ['Jay', 'Lee', 'Ash', 'Sam'], 43),
+        room('3903', ['Kai', 'Bo'], 68, true, true),
+        room('8411', ['Lea', 'Ace'], 23, false),
+      ];
+      current = rooms[0];
+      selected = -1;
+      tab = 'rooms';
+      $('available').checked = true;
+      choose('rooms');
+    }
+    function tell(text) {
+      clearTimeout(noticeTimer);
+      $('toast').textContent = text;
+      $('toast').hidden = false;
+      noticeTimer = setTimeout(() => ($('toast').hidden = true), 2200);
+    }
+    function ask(title, detail, action, fn) {
+      $('question').textContent = title;
+      $('explain').textContent = detail;
+      $('confirm').textContent = action;
+      $('confirm').onclick = () => {
+        dialog.close();
+        fn();
+      };
+      dialog.showModal();
+    }
+    $('cancel').onclick = () => dialog.close();
+    function choose(next) {
+      tab = next;
+      $('query').value = '';
+      $('list').scrollTop = 0;
+      render();
+    }
+    function render() {
+      const r = current;
+      for (const el of [$('details'), $('seats'), document.querySelector('footer'), $('hint')])
+        el.hidden = !r;
+      $('outside').hidden = !!r;
+      if (r) {
+        $('count').textContent = seats(r).length + ' / 4';
+        $('code').innerHTML = '#' + r.code + icon('copy');
+        $('access').innerHTML = r.public ? icon('open') + 'Public' : icon('lock') + 'Invite only';
+        $('access').disabled = !host();
+        $('access').title = host() ? 'Change who can join' : 'Only the host can change access';
+        $('seats').innerHTML = r.seats
+          .map((p, i) => {
+            const invite = r.pending[i];
+            if (!p)
+              return (
+                '<button data-seat="' +
+                i +
+                '" class="card vacant ' +
+                (tab === 'players' && selected === i ? 'selected' : '') +
+                '" aria-label="Invite to seat ' +
+                (i + 1) +
+                '" ' +
+                (invite ? 'disabled' : '') +
+                '><span class="seat">0' +
+                (i + 1) +
+                '</span><span class="plus">' +
+                icon('plus') +
+                '</span>' +
+                (invite
+                  ? 'Invited ' + invite
+                  : tab === 'players' && selected === i
+                    ? 'Selected'
+                    : 'Invite') +
+                '</button>'
+              );
+            const ready = r.ready.has(p);
+            return (
+              '<div class="card occupied ' +
+              (p === me ? 'you' : '') +
+              '" style="--color:' +
+              colors[number(p) % 4] +
+              ';--hue:' +
+              hue(p) +
+              ';--flip:' +
+              (i % 2 ? 1 : -1) +
+              '">' +
+              '<img alt="" class="art" src="./title-hero.svg">' +
+              (r.host === p
+                ? '<span class="badge">' + icon('crown') + 'Host</span>'
+                : '<span class="seat">0' + (i + 1) + '</span>') +
+              '<div class="plate">' +
+              (p === me ? '<span class="me">You</span>' : '') +
+              '<strong>' +
+              p +
+              '</strong><span class="flag ' +
+              (ready ? 'ready' : '') +
+              '">' +
+              (ready ? icon('tick') + ' Ready' : 'Waiting') +
+              '</span></div></div>'
+            );
+          })
+          .join('');
+        const ready = r.ready.has(me);
+        $('ready').setAttribute('aria-pressed', String(ready));
+        $('ready').textContent = ready ? 'Unready' : 'Ready';
+        $('start').hidden = !host();
+        $('start').disabled = seats(r).length < 2 || !seats(r).every((p) => r.ready.has(p));
+        $('hint').textContent =
+          seats(r).length < 2
+            ? 'Invite someone or find another room.'
+            : !ready
+              ? 'Tap Ready when you’re set.'
+              : $('start').disabled
+                ? 'Waiting for teammates…'
+                : host()
+                  ? 'Everyone is ready.'
+                  : 'Waiting for ' + r.host + ' to start.';
+      }
+      const browse = tab === 'rooms';
+      $('players').disabled = !r;
+      $('rooms').setAttribute('aria-pressed', String(browse));
+      $('players').setAttribute('aria-pressed', String(!browse));
+      const placeholder = browse ? 'Host or room code' : 'Player name';
+      $('query').placeholder = placeholder;
+      $('query').setAttribute('aria-label', placeholder);
+      renderList();
+    }
+    function row(name, description, action, disabled, fn) {
+      const el = document.createElement('div');
+      el.className = 'row';
+      el.style.setProperty('--hue', hue(name));
+      el.innerHTML =
+        '<img alt="" src="./portrait-180.png"><div class="text"><strong></strong><small></small></div><button></button>';
+      el.querySelector('strong').textContent = name;
+      el.querySelector('small').textContent = description;
+      const button = el.querySelector('button');
+      button.disabled = disabled;
+      button.textContent = action;
+      button.setAttribute('aria-label', action + ' ' + name);
+      button.onclick = fn;
+      $('list').append(el);
+    }
+    function renderList() {
+      const only = $('available').checked;
+      const q = $('query').value.trim().toLowerCase().replace(/^#/, '');
+      const match = (text) => text.toLowerCase().includes(q);
+      const list = $('list');
+      const scroll = list.scrollTop;
+      list.replaceChildren();
+      if (tab === 'rooms') {
+        const visible = rooms.filter(
+          (r) =>
+            r !== current && r.public && (!only || joinable(r)) && (match(r.host) || r.code.includes(q)),
+        );
+        visible.sort(
+          (a, b) =>
+            Number(joinable(b)) - Number(joinable(a)) ||
+            a.ms - b.ms ||
+            seats(b).length - seats(a).length,
+        );
+        for (const r of visible) {
+          const label = r.playing ? 'Playing' : !joinable(r) ? 'Full' : 'Join';
+          row(
+            r.host,
+            '#' + r.code + ' · ' + seats(r).length + '/4 · ' + r.ms + ' ms',
+            label,
+            !joinable(r),
+            () => join(r),
+          );
+        }
+        const candidates = visible.filter(joinable);
+        $('total').textContent = candidates.length + ' open room' + (candidates.length === 1 ? '' : 's');
+        $('primary').innerHTML = icon('bolt') + 'Quick Join';
+        $('primary').disabled = !candidates.length;
+        $('primary').onclick = () => join(candidates[0]);
+      } else {
+        const busy = rooms.flatMap(seats);
+        const waiting = Object.values(current.pending);
+        const candidates = people.filter(
+          (n) =>
+            match(n) &&
+            !current.seats.includes(n) &&
+            !waiting.includes(n) &&
+            (!only || !busy.includes(n)),
+        );
+        candidates.sort((a, b) => Number(busy.includes(a)) - Number(busy.includes(b)));
+        const seat =
+          selected >= 0 && !current.seats[selected] && !current.pending[selected]
+            ? selected
+            : openSeat(current);
+        for (const p of candidates) {
+          const free = !busy.includes(p);
+          row(
+            p,
+            free ? 'Online · Available' : 'In another squad',
+            !free ? 'Busy' : seat < 0 ? 'Full' : 'Invite',
+            !free || seat < 0,
+            () => invite(p, seat),
+          );
+        }
+        $('total').textContent = seat < 0 ? 'No open seats' : 'Invite to seat ' + (seat + 1);
+        $('primary').textContent = 'Browse rooms';
+        $('primary').disabled = false;
+        $('primary').onclick = () => choose('rooms');
+      }
+      if (!list.children.length)
+        list.innerHTML = '<p class="empty">No matches. Clear the search or change the filter.</p>';
+      list.scrollTop = scroll;
+    }
+    // Only sample players and rooms. No game, account or network state is touched.
+    function rosterChanged(r) {
+      r.ready.clear();
+      const order = r.order.slice();
+      later(() => {
+        if (!rooms.includes(r) || order.join() !== r.order.join()) return;
+        for (const p of seats(r)) if (p !== me) r.ready.add(p);
+        if (r === current) render();
+      }, 1150);
+    }
+    function depart() {
+      const r = current;
+      if (!r) return;
+      r.seats[r.seats.indexOf(me)] = null;
+      r.order = r.order.filter((n) => n !== me);
+      r.pending = {};
+      if (!r.order.length) rooms = rooms.filter((other) => other !== r);
+      else {
+        if (host()) r.host = r.order[0];
+        rosterChanged(r);
+      }
+      current = null;
+    }
+    function join(target) {
+      if (!target || !joinable(target)) return;
+      function move() {
+        if (!rooms.includes(target) || !joinable(target)) {
+          renderList();
+          return tell('Room unavailable. Your seat is safe.');
+        }
+        const i = openSeat(target);
+        depart();
+        current = target;
+        current.seats[i] = me;
+        current.order.push(me);
+        rosterChanged(current);
+        selected = -1;
+        choose('rooms');
+        tell('Joined ' + target.host + ' · Seat ' + (i + 1));
+      }
+      if (current && seats(current).length > 1) {
+        const handoff = host() ? ' ' + current.order.find((n) => n !== me) + ' becomes host.' : '';
+        ask(
+          'Join ' + target.host + '’s room?',
+          'You’ll leave room #' + current.code + ' and move to #' + target.code + '.' + handoff,
+          'Switch rooms',
+          move,
+        );
+      } else move();
+    }
+    function invite(p, i) {
+      const r = current;
+      if (!r || r.seats[i] || r.pending[i] || rooms.some((other) => other.seats.includes(p))) return;
+      r.pending[i] = p;
+      selected = -1;
+      render();
+      later(() => {
+        if (r !== current || r.pending[i] !== p) return;
+        delete r.pending[i];
+        r.seats[i] = p;
+        r.order.push(p);
+        rosterChanged(r);
+        render();
+        tell(p + ' joined seat ' + (i + 1));
+      }, 900);
+    }
+    $('seats').onclick = (e) => {
+      const el = e.target.closest('[data-seat]');
+      if (el) {
+        selected = Number(el.dataset.seat);
+        choose('players');
+      }
+    };
+    $('rooms').onclick = () => choose('rooms');
+    $('players').onclick = () => choose('players');
+    $('query').oninput = () => {
+      $('list').scrollTop = 0;
+      renderList();
+    };
+    $('available').onchange = renderList;
+    $('refresh').onclick = () => {
+      renderList();
+      tell('Sample list refreshed');
+    };
+    $('access').onclick = () => {
+      if (!host()) return;
+      current.public = !current.public;
+      render();
+      tell(current.public ? 'Anyone can join your open seats.' : 'Hidden from the room list.');
+    };
+    $('code').onclick = async () => {
+      const code = current.code;
+      try {
+        await navigator.clipboard.writeText(code);
+        tell('Copied #' + code);
+      } catch {
+        tell('Room code #' + code);
+      }
+    };
+    $('ready').onclick = () => {
+      if (!current.ready.delete(me)) current.ready.add(me);
+      render();
+    };
+    $('start').onclick = () => {
+      if (!host() || $('start').disabled) return;
+      current.pending = {};
+      render();
+      ask(
+        'Squad ready',
+        'The live game would start Wave 1 here. This preview ends in the lobby.',
+        'Reset preview',
+        reset,
+      );
+    };
+    $('leave').onclick = () => {
+      const next = host() && current.order.find((n) => n !== me);
+      ask(
+        'Leave room #' + current.code + '?',
+        next ? next + ' will become host.' : 'Return to the room list.',
+        'Leave',
+        () => {
+          depart();
+          choose('rooms');
+        },
+      );
+    };
+    $('create').onclick = () => {
+      current = room(String(++serial), [me], 14, false);
+      rooms.push(current);
+      selected = -1;
+      choose('rooms');
+    };
+    $('reset').onclick = reset;
+    reset();
+  </script>
+</html>
